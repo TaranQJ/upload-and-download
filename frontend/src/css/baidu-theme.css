@@ -1,0 +1,670 @@
+/* ==========================================================================
+   Baidu Netdisk inspired light skin for FileBrowser Quantum
+   Pure CSS overrides layered on top of the existing theme. No DOM / logic
+   changes are required, so search, previews, uploads, shares and settings
+   keep working exactly as before.
+   ========================================================================== */
+
+:root {
+  /* Column widths for the list view (shared by header + rows, see listing.css) */
+  --listing-col-size: 7.5rem;
+  --listing-col-kind: 5.5rem;
+  --listing-col-modified: 11rem;
+}
+
+/* Light palette only: keep the original dark palette working when toggled. */
+:root:not(.dark-mode) {
+  --blue: #06a7ff;
+  --background: #ffffff;
+  --alt-background: #f2f7fd;
+  --surfacePrimary: #ffffff;
+  --surfaceSecondary: #f4f6fa;
+  --textPrimary: #1f2329;
+  --textSecondary: #86909c;
+  --divider: #eef0f5;
+  --iconBackground: #f3f6fb;
+  --hoverOverlay: rgb(6 167 255 / 8%);
+  --panel-bg: #ffffff;
+  --borderRadius: 10px;
+  --borderWidth: 1px;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  color: var(--textPrimary);
+  background: var(--background);
+}
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+header.flexbar {
+  background: var(--surfacePrimary) !important;
+  border-bottom: 1px solid var(--divider);
+  backdrop-filter: none !important;
+  color: var(--textPrimary);
+}
+
+header.flexbar .search-bar-container,
+.search-bar-container {
+  background: var(--surfaceSecondary) !important;
+  border-radius: 999px !important;
+  height: 40px;
+  min-width: 0;
+  max-width: 520px;
+  flex: 0 1 520px;
+  margin: 0 auto;
+  padding: 0 16px;
+  gap: 8px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+header.flexbar .search-bar-container:hover,
+.search-bar-container:hover {
+  filter: none;
+  background: color-mix(in srgb, var(--surfaceSecondary) 88%, var(--primaryColor) 4%) !important;
+}
+
+header.flexbar #search-bar-input,
+#search-bar-input {
+  color: var(--textPrimary) !important;
+}
+
+#search-bar-input::placeholder {
+  color: var(--textSecondary) !important;
+  opacity: 0.85;
+}
+
+header.flexbar .search-bar-container .material-symbols {
+  color: var(--textSecondary);
+}
+
+header.flexbar .action {
+  color: #5c6675;
+}
+
+header.flexbar title {
+  color: var(--textPrimary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   -------------------------------------------------------------------------- */
+#sidebar {
+  background-color: var(--surfacePrimary) !important;
+  backdrop-filter: none !important;
+  border-right: 1px solid var(--divider);
+  padding: 12px 12px 16px;
+}
+
+#sidebar .card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 12px;
+}
+
+#sidebar .headline-card {
+  padding: 8px 4px 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--divider) !important;
+  border-radius: 0 !important;
+}
+
+#sidebar .sidebar-links {
+  padding: 8px 4px;
+}
+
+/* user card */
+#sidebar .user-card {
+  padding: 4px 4px 8px;
+}
+
+#sidebar .person-button {
+  border-radius: 10px;
+  padding: 6px 8px;
+  color: var(--textPrimary);
+}
+
+#sidebar .person-button:hover {
+  background: color-mix(in srgb, var(--primaryColor) 7%, transparent) !important;
+  box-shadow: none !important;
+}
+
+#sidebar .person-button__name {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#sidebar .person-button__icon {
+  color: #5c6675;
+}
+
+/* quick toggles (single click / dark mode / sticky) */
+#sidebar .quick-toggles {
+  gap: 10px;
+}
+
+#sidebar .quick-toggles div {
+  background: var(--surfaceSecondary) !important;
+  border-radius: 999px !important;
+  color: #5c6675;
+}
+
+#sidebar .quick-toggles div:hover {
+  background: color-mix(in srgb, var(--primaryColor) 10%, var(--surfaceSecondary)) !important;
+}
+
+#sidebar .quick-toggles div i {
+  font-size: 1.55em;
+  padding: 0.32em;
+}
+
+#sidebar .quick-toggles .active {
+  background: var(--primaryColor) !important;
+  color: #ffffff !important;
+}
+
+/* "file actions" acts like a soft blue button */
+#sidebar .file-actions {
+  background: color-mix(in srgb, var(--primaryColor) 9%, transparent) !important;
+  color: var(--primaryColor) !important;
+  border-radius: 10px;
+  font-weight: 500;
+  min-height: 36px;
+  padding: 4px 12px !important;
+}
+
+#sidebar .file-actions:hover {
+  background: color-mix(in srgb, var(--primaryColor) 15%, transparent) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* links card header */
+#sidebar .sidebar-links-header {
+  padding: 4px 4px 8px;
+}
+
+#sidebar .sidebar-links-header .material-symbols.action {
+  color: #5c6675;
+  border-radius: 8px;
+}
+
+#sidebar .sidebar-links-header .material-symbols.action:hover {
+  background: var(--surfaceSecondary) !important;
+}
+
+/* source / tool navigation rows */
+#sidebar .source-button,
+#sidebar .sidebar-link-button {
+  border-radius: 10px;
+  max-width: 100%;
+  padding: 4px 10px;
+  margin-top: 4px;
+  color: var(--textPrimary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#sidebar .source-button:hover,
+#sidebar .sidebar-link-button:hover {
+  background: var(--surfaceSecondary) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#sidebar .source-button.active,
+#sidebar .sidebar-link-button.active {
+  background: color-mix(in srgb, var(--primaryColor) 12%, transparent) !important;
+  color: var(--primaryColor);
+}
+
+#sidebar .source-button.active .link-container,
+#sidebar .sidebar-link-button.active .link-container {
+  color: var(--primaryColor);
+  font-weight: 500;
+}
+
+#sidebar .link-container {
+  min-height: 40px;
+  gap: 10px;
+  font-size: 14px;
+}
+
+#sidebar .source-container {
+  min-height: 40px;
+}
+
+#sidebar .source-button.active .realtime-pulse .center {
+  fill: var(--primaryColor);
+}
+
+#sidebar .sidebar-links .inner-card {
+  align-items: stretch;
+}
+
+#sidebar .sidebar-divider {
+  border-top-color: var(--divider);
+}
+
+#sidebar .credits {
+  padding: 8px 10px 12px;
+  color: var(--textSecondary);
+  font-size: 12px;
+}
+
+#sidebar .credits a {
+  color: var(--textSecondary);
+}
+
+/* --------------------------------------------------------------------------
+   Cards, buttons, inputs (shared across settings, prompts, dialogs...)
+   -------------------------------------------------------------------------- */
+.card {
+  background-color: var(--surfacePrimary);
+  border: 1px solid var(--divider);
+  box-shadow: 0 2px 12px rgb(31 35 41 / 5%);
+  border-radius: 12px;
+}
+
+.button {
+  background: var(--primaryColor);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.button--flat {
+  background: var(--surfaceSecondary);
+  color: var(--textPrimary);
+}
+
+input.input,
+.input,
+select,
+textarea {
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumbs -> plain "全部文件 / folder"
+   -------------------------------------------------------------------------- */
+#shelf {
+  background: transparent;
+}
+
+#shelf #breadcrumbs {
+  padding: 0 10px;
+}
+
+#shelf #breadcrumbs ul {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  margin: 0 0 4px 0 !important;
+  padding: 0 !important;
+}
+
+#shelf #breadcrumbs ul li {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+#shelf #breadcrumbs ul li a {
+  background: transparent !important;
+  border: 0 !important;
+  clip-path: none !important;
+  color: var(--textSecondary) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 6px 3px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  font-size: 14px;
+  line-height: 1.4 !important;
+  display: inline-flex !important;
+  align-items: center;
+  white-space: nowrap;
+}
+
+#shelf #breadcrumbs ul li:first-child a {
+  padding-left: 3px !important;
+}
+
+#shelf #breadcrumbs ul li:first-child a .material-symbols,
+#shelf #breadcrumbs ul li:first-child a i {
+  display: none !important;
+}
+
+#shelf #breadcrumbs ul li:first-child a::after {
+  content: "全部文件";
+  font-family: inherit;
+  display: inline-block;
+}
+
+#shelf #breadcrumbs ul li:not(:last-child)::after {
+  content: "/" !important;
+  display: inline-block !important;
+  margin: 0 2px !important;
+  color: #c9cdd4;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#shelf #breadcrumbs ul li:last-child a {
+  color: var(--textPrimary) !important;
+  font-weight: 500;
+}
+
+#shelf #breadcrumbs ul li a:hover {
+  background: transparent !important;
+  color: var(--primaryColor) !important;
+}
+
+#shelf #breadcrumbs ul li.drag-over {
+  background: transparent !important;
+  color: var(--primaryColor) !important;
+}
+
+/* --------------------------------------------------------------------------
+   List view column header
+   -------------------------------------------------------------------------- */
+#shelf .listing-item-header,
+.listing-item-header.card {
+  background: var(--surfaceSecondary) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: var(--textSecondary) !important;
+  padding: 13px 16px 13px 13.6px !important;
+  margin-bottom: 2px !important;
+}
+
+#shelf .listing-item-header p {
+  color: var(--textSecondary) !important;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#shelf .listing-item-header p.active,
+#shelf .listing-item-header p:hover {
+  color: var(--primaryColor) !important;
+}
+
+/* Reorder columns to: 文件名 | 大小 | 类型 | 修改时间 */
+#shelf .listing-item-header .name { order: 1; }
+#shelf .listing-item-header .size { order: 2; }
+#shelf .listing-item-header .kind { order: 3; }
+#shelf .listing-item-header .modified { order: 4; }
+#shelf .listing-item-header .created { order: 5; }
+#shelf .listing-item-header .duration { order: 6; }
+
+#shelf .listing-item-header .size,
+#shelf .listing-item-header .kind {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#shelf .listing-item-header .modified {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+#shelf .listing-item-header .material-symbols {
+  color: currentcolor;
+}
+
+/* --------------------------------------------------------------------------
+   List view rows -> flat Baidu-like table
+   -------------------------------------------------------------------------- */
+#main .listing-items:is(.list, .compact) {
+  background: transparent;
+  padding-bottom: 3.5em;
+}
+
+#main .listing-items:is(.list, .compact) > div > h2 {
+  display: none !important;
+}
+
+#main .listing-items:is(.list, .compact) :where(.pinned-items, .folder-items, .file-items) {
+  display: block;
+  width: 100%;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item,
+#main .listing-items:is(.list, .compact) .listing-item:hover,
+#main .listing-items:is(.list, .compact) .listing-item.half-selected,
+#main .listing-items:is(.list, .compact) .listing-item.drag-hover,
+#main .listing-items:is(.list, .compact) .listing-item[aria-selected="true"],
+#main .listing-items:is(.list, .compact) .listing-item.zebra-row {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  background: transparent !important;
+  color: var(--textPrimary);
+  transition: background-color 0.12s ease !important;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item {
+  height: 56px !important;
+  padding: 0 0 0 0.5em !important;
+  overflow: visible;
+  contain: layout style;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item:hover,
+#main .listing-items:is(.list, .compact) .listing-item.half-selected,
+#main .listing-items:is(.list, .compact) .listing-item.drag-hover {
+  background: color-mix(in srgb, var(--primaryColor) 6%, var(--surfacePrimary)) !important;
+  padding-left: 0.5em !important;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item[aria-selected="true"] {
+  background: color-mix(in srgb, var(--primaryColor) 12%, var(--surfacePrimary)) !important;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item[aria-selected="true"]::before,
+#main .listing-items:is(.list, .compact) .listing-item.context-item::before {
+  display: none !important;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item.hiddenFile {
+  opacity: 0.45;
+}
+
+/* file / folder icons -> big rounded Baidu-style tiles */
+#main .listing-items:is(.list, .compact) .listing-item .image-preview {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px;
+  border-radius: 8px !important;
+  background: transparent !important;
+  overflow: visible;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .image-preview img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--divider);
+}
+
+#main .listing-items:is(.list, .compact) .listing-item[data-dir="true"] .image-preview i {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px !important;
+  line-height: 1;
+  padding: 0 !important;
+  color: #f7bd34 !important;
+  background: transparent !important;
+  border-radius: 8px;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 40;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item:not([data-dir="true"]) .image-preview i {
+  width: 36px;
+  height: 36px;
+  margin: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px !important;
+  line-height: 1;
+  padding: 0 !important;
+  border-radius: 8px;
+  color: #ffffff !important;
+  background: #8b97a8;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* File-type tile colors (matches the semantic icon classes from mimetype.js) */
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.red-icons { background: #ff5b5b !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.deep-blue-icons { background: #3f7cf6 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.green-icons { background: #2bb673 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.blue-icons { background: #3d9bff !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.tan-icons { background: #f5a623 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.coral-icons { background: #ff9a6b !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.plum-icons { background: #a970ff !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.brown-icons { background: #b97a56 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.orange-icons { background: #ff8a3d !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.deep-orange-icons { background: #ff6b35 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.yellow-icons { background: #e6b422 !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.purple-icons { background: #9b6bff !important; }
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.gray-icons,
+#main .listing-items:is(.list, .compact) .listing-item .image-preview i.lightgray-icons { background: #a9b2c0 !important; }
+
+/* when an icon has an inline preview image, keep the tile wrapper transparent */
+#main .listing-items:is(.list, .compact) .listing-item.has-preview .image-preview,
+#main .listing-items:is(.list, .compact) .listing-item .image-preview:has(img) {
+  background: transparent !important;
+}
+
+/* row text and columns */
+#main .listing-items:is(.list, .compact) .listing-item .text {
+  padding-left: 12px;
+  align-items: center;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .name {
+  order: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--textPrimary);
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .size { order: 2; }
+#main .listing-items:is(.list, .compact) .listing-item .text .kind { order: 3; }
+#main .listing-items:is(.list, .compact) .listing-item .text .modified { order: 4; }
+#main .listing-items:is(.list, .compact) .listing-item .text .created { order: 5; }
+#main .listing-items:is(.list, .compact) .listing-item .text .duration { order: 6; }
+
+#main .listing-items:is(.list, .compact) .listing-item .text .size,
+#main .listing-items:is(.list, .compact) .listing-item .text .kind,
+#main .listing-items:is(.list, .compact) .listing-item .text .created,
+#main .listing-items:is(.list, .compact) .listing-item .text .duration {
+  font-size: 13px;
+  color: var(--textSecondary);
+  text-align: left;
+  justify-content: flex-start;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .kind {
+  padding-left: 0;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .modified {
+  font-size: 13px;
+  color: var(--textSecondary);
+  text-align: right;
+  justify-content: flex-end;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item .text .size,
+#main .listing-items:is(.list, .compact) .listing-item .text .modified,
+#main .listing-items:is(.list, .compact) .listing-item .text .kind,
+#main .listing-items:is(.list, .compact) .listing-item .text .created,
+#main .listing-items:is(.list, .compact) .listing-item .text .duration {
+  padding-left: var(--listing-col-gap);
+}
+
+/* zebra striping removed, plus keep the hover state flat even on old rules */
+#main .listing-items:is(.list, .compact) .listing-item.zebra-row:not([aria-selected="true"]) {
+  background: transparent !important;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item.zebra-row:hover:not([aria-selected="true"]) {
+  background: color-mix(in srgb, var(--primaryColor) 6%, var(--surfacePrimary)) !important;
+}
+
+/* quick download icon: show only on row hover, like Baidu's hover actions */
+#main .listing-items:is(.list, .compact) .listing-item .download-icon {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+#main .listing-items:is(.list, .compact) .listing-item:hover .download-icon,
+#main .listing-items:is(.list, .compact) .listing-item[aria-selected="true"] .download-icon {
+  opacity: 1;
+}
+
+/* pinned indicator less noisy */
+#main .listing-items:is(.list, .compact) .pinned-indicator {
+  background: transparent;
+  box-shadow: none;
+  color: var(--primaryColor);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom status bar
+   -------------------------------------------------------------------------- */
+#status-bar {
+  background-color: var(--surfacePrimary) !important;
+  backdrop-filter: none !important;
+  border-top: 1px solid var(--divider);
+}
+
+.status-info {
+  color: var(--textSecondary) !important;
+  font-weight: 400 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Login screen & scrollbars
+   -------------------------------------------------------------------------- */
+#login {
+  background: linear-gradient(180deg, #f2f9ff 0%, #ffffff 46%);
+}
+
+.login-card {
+  border-radius: 14px !important;
+}
+
+/* keep the compact status bar sleek on mobile too */
+@media (width <= 768px) {
+  header.flexbar .search-bar-container,
+  .search-bar-container {
+    max-width: 60%;
+    flex: 1 1 auto;
+  }
+}

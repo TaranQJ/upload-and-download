@@ -1,0 +1,57 @@
+# 玖夜网盘 生产环境配置模板（复制为 config.yaml 后按需修改）
+# 启动：filebrowser-zh.exe -c config.yaml
+
+http:
+  port: 8080
+  # 仅监听本机，由 Nginx/Caddy 提供 HTTPS 并反向代理到 127.0.0.1:8080
+  listen: "127.0.0.1"
+  baseURL: "/"
+  # 对外访问的完整域名（用于生成分享链接，必须是 https）
+  externalUrl: "https://download.example.com"
+  # 启用反向代理头，仅信任下面列出的代理地址，避免客户端伪造 IP
+  trustProxyHeaders: true
+  trustedProxies:
+    - "127.0.0.1"
+    - "::1"
+  # 也可以不使用反向代理，直接由程序提供 HTTPS（取消下面两行注释并删除 listen/trustProxyHeaders 相关项）：
+  # tlsCert: "C:/certs/fullchain.pem"
+  # tlsKey: "C:/certs/privkey.pem"
+
+server:
+  disableUpdateCheck: true
+  logging:
+    - levels: "info|warning|error"
+      apiLevels: "info|warning|error"
+      output: "stdout"
+  sources:
+    - path: "D:/AJiuYe/wangpan/demo-files" # 改成真实软件目录
+      name: "软件下载"
+
+auth:
+  methods:
+    password:
+      enabled: true
+      adminUsername: "admin"
+      # 推荐通过环境变量 FILEBROWSER_ADMIN_PASSWORD 注入强密码；
+      # 也可以把 ${FILEBROWSER_ADMIN_PASSWORD} 替换成 12 位以上强密码。
+      adminPassword: "${FILEBROWSER_ADMIN_PASSWORD}"
+      minLength: 10
+      signup: false
+    passkey:
+      enabled: false
+
+frontend:
+  name: "玖夜网盘"
+  description: "玖夜网盘 - 安全、快速的软件下载站"
+  # 创建根目录 "/" 的公开分享后，把分享 hash 填在这里。
+  # 匿名用户访问网站首页 "/" 时会自动跳转到 /public/share/<hash>，并保留 ?from= 来源参数。
+  publicShareHash: ""
+
+stats:
+  disabled: false
+  # 访问记录保留天数；负数表示永久保留
+  retentionDays: 180
+  flushIntervalSeconds: 5
+  maxBufferSize: 5000
+  # 可选：自定义 ip2region_v4.xdb 路径，留空则使用程序内置的离线 IP 库
+  # geoipDbPath: ""

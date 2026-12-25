@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Baidu Netdisk inspired admin settings pages
+   (lights-out white panel, blue accent, rounded pills; scoped to settings)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Left settings navigation
+   -------------------------------------------------------------------------- */
+#sidebar .settings-card,
+#sidebar .settings-card-collapsible,
+#sidebar .settings-card-collapsible-header,
+#sidebar .settings-card-collapsible-sub-item {
+  min-height: 40px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--textPrimary);
+  font-size: 14px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#sidebar .settings-card {
+  padding: 0.65em 0.85em;
+  margin-bottom: 2px;
+}
+
+#sidebar .settings-card-collapsible {
+  margin-bottom: 2px;
+  overflow: hidden;
+}
+
+#sidebar .settings-card-collapsible-header {
+  padding: 0.65em 0.85em;
+}
+
+#sidebar .settings-card-collapsible-sub-item {
+  margin: 0 2px;
+  padding: 0.55em 0.85em 0.55em 2.1em;
+}
+
+#sidebar .settings-card:hover,
+#sidebar .settings-card-collapsible-header:hover,
+#sidebar .settings-card-collapsible-sub-item:hover {
+  background: #f2f7fd !important;
+  color: var(--textPrimary) !important;
+}
+
+#sidebar .settings-card.active-settings,
+#sidebar .settings-card-collapsible-header.active-settings,
+#sidebar .settings-card-collapsible-sub-item.active-settings {
+  background: #e6f4ff !important;
+  color: #06a7ff !important;
+  font-weight: 600;
+}
+
+#sidebar .settings-card-collapsible--active {
+  outline: none !important;
+}
+
+#sidebar .settings-card-collapsible--expanded .settings-card-sub-item-inner {
+  border-top: 0 !important;
+}
+
+#sidebar .settings-icon {
+  font-size: 18px;
+  color: var(--textSecondary);
+}
+
+#sidebar .active-settings .settings-icon {
+  color: #06a7ff;
+}
+
+#sidebar .settings-card-collapsible-chevron {
+  color: var(--textSecondary);
+}
+
+/* --------------------------------------------------------------------------
+   Main settings content panel
+   -------------------------------------------------------------------------- */
+#main .dashboard {
+  padding-bottom: 2rem;
+}
+
+#main .settings-views {
+  max-width: 1040px !important;
+  width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+#main .settings-views .settings-panel {
+  margin-bottom: 16px;
+  padding: 20px 24px 12px;
+  border: 1px solid #eef0f5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(31 35 41 / 5%);
+}
+
+#main .settings-views .settings-panel > .card-title {
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+#main .settings-views .settings-panel > .card-title h2 {
+  margin: 0;
+  color: var(--textPrimary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#main .settings-views .settings-panel .card-content {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+#main .settings-views .settings-panel .card-content h3 {
+  margin: 18px 0 8px;
+  color: var(--textSecondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+#main .settings-views .settings-panel .settings-items {
+  margin: 0;
+}
+
+#main .settings-views .settings-panel .settings-items > .item {
+  min-height: 52px;
+  padding: 13px 12px;
+  border-bottom: 1px solid #f2f3f5;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+#main .settings-views .settings-panel .settings-items > .item:last-child {
+  border-bottom: 0;
+}
+
+#main .settings-views .settings-panel .settings-items > .item:hover {
+  background: #f6faff;
+}
+
+#main .settings-views .settings-panel .toggle-name {
+  color: var(--textPrimary);
+  font-size: 14px;
+}
+
+#main .settings-views .settings-panel .toggle-name-container {
+  gap: 6px;
+}
+
+#main .settings-views .settings-panel .tooltip-info-icon {
+  color: #a9b2c0;
+}
+
+/* --------------------------------------------------------------------------
+   Form controls
+   -------------------------------------------------------------------------- */
+#main .settings-views .settings-panel input.input,
+#main .settings-views .settings-panel select,
+#main .settings-views .settings-panel textarea,
+#main .settings-views .settings-panel input[type="text"],
+#main .settings-views .settings-panel input[type="password"],
+#main .settings-views .settings-panel input[type="number"] {
+  min-height: 36px;
+  border: 1px solid #e5e6eb;
+  background: #fff;
+  color: var(--textPrimary);
+}
+
+#main .settings-views .settings-panel input.input:focus,
+#main .settings-views .settings-panel select:focus,
+#main .settings-views .settings-panel textarea:focus {
+  border-color: #06a7ff;
+  box-shadow: 0 0 0 2px rgb(6 167 255 / 15%);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons / links in settings
+   -------------------------------------------------------------------------- */
+#main .settings-views .settings-panel .button--settings-control {
+  border-radius: 999px;
+  background: #e6f4ff;
+  color: #06a7ff;
+  box-shadow: none;
+}
+
+#main .settings-views .settings-panel .button--settings-control:hover {
+  background: #d4ecff;
+}
+
+#main .settings-views .settings-panel .button:not(.button--red, .button--grey, .button--flat) {
+  background: #06a7ff;
+  color: #fff;
+}
+
+#main .settings-views .settings-panel .button--flat:not(.button--red, .button--grey) {
+  background: #e6f4ff;
+  color: #06a7ff;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle switches (pill shaped, blue when enabled)
+   -------------------------------------------------------------------------- */
+#main .settings-views .switch input:checked + .slider {
+  background-color: #06a7ff !important;
+}
+
+#main .settings-views .switch input:focus-visible + .slider {
+  box-shadow: 0 0 0 2px rgb(6 167 255 / 35%) !important;
+}
+
+#main .settings-views .toggle-container--neutral input:checked + .slider {
+  background-color: var(--surfaceSecondary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Settings tables (users / shares / access)
+   -------------------------------------------------------------------------- */
+#main .settings-views .settings-table-wrapper {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #eef0f5;
+  border-radius: 10px;
+}
+
+#main .settings-views .settings-table {
+  width: 100%;
+  background: #fff;
+}
+
+#main .settings-views .settings-table th {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef0f5;
+  background: #f4f7fb;
+  color: #4e5969;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#main .settings-views .settings-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f2f3f5;
+  color: var(--textPrimary);
+  font-size: 13px;
+}
+
+#main .settings-views .settings-table tr:last-child td {
+  border-bottom: 0;
+}
+
+#main .settings-views .settings-table tbody tr:hover {
+  background: #f7fbff;
+}
+
+#main .settings-views .settings-panel .settings-table .action,
+#main .settings-views .settings-panel .settings-table button.action {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #86909c !important;
+}
+
+#main .settings-views .settings-panel .settings-table .action:hover,
+#main .settings-views .settings-panel .settings-table button.action:hover {
+  background: #e6f4ff !important;
+  color: #06a7ff !important;
+}
+
+#main .settings-views .settings-table a {
+  color: #06a7ff;
+}
+
+#main .settings-views .fab-button.floating {
+  background: #06a7ff;
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(6 167 255 / 30%);
+}
+
+/* --------------------------------------------------------------------------
+   Embedded visitor statistics tweaks inside settings
+   -------------------------------------------------------------------------- */
+#main .settings-views #visitStats-main .visit-stats {
+  padding-top: 2px;
+}
+
+@media (width <= 720px) {
+  #main .settings-views {
+    padding: 0 10px;
+  }
+
+  #main .settings-views .settings-panel {
+    padding: 16px 14px 8px;
+  }
+}
